@@ -1,9 +1,46 @@
-/* author: your-github-username */
+/* author: hamzakhanvb23-tech */
 
-/*
-    TODO (Lab 4): lay out index.html with Flexbox by writing rules in THIS
-    file only. Follow Parts B and C of README.md in this folder.
-    Replace "your-github-username" on the first line with your own
-    GitHub username, and keep that line.
-    You may delete this TODO comment when you're done.
-*/
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 24px;
+}
+
+.menu {
+    display: flex;
+    gap: 16px;
+}
+
+.menu-link {
+    display: inline-block;
+    width: 120px;
+}
+
+.cards {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+}
+
+.card {
+    width: 260px;
+    padding: 16px;
+    border: 1px solid #ccc;
+}
+
+.link-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.hidden {
+    display: none;
+}
+
+.badge {
+    position: relative;
+    top: -4px;
+    left: 6px;
+}
