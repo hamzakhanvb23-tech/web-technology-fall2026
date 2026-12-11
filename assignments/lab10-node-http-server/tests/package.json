@@ -1,0 +1,4 @@
+{
+  "//": "Keeps tests/test.js as CommonJS even after you set \"type\": \"module\" in ../package.json. Do not edit.",
+  "type": "commonjs"
+}

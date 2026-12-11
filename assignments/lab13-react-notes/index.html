@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Lab 13 React Notes</title>
+  <!-- React 18 and Babel are loaded from a CDN: the browser needs internet ONCE to fetch them
+       (then it may cache them). Versions are pinned and checked with integrity hashes. -->
+  <script crossorigin="anonymous" src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.development.js"
+          integrity="sha512-YFI6ChaPQ5hH9o8Q4n5ZzDHrhrwZ3dhgZSQ2JC/pgmYuD0QtG0iwQgfFa1J+o4jvklsKBupcHz5Tx1yqa25FFQ=="></script>
+  <script crossorigin="anonymous" src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.development.js"
+          integrity="sha512-UdCaQV74yg4t/Py2674LikJToBA0dMBiPcicsjvWJoFcgy7mNYlFPf1YX6h2sG4XvhaqeFow/bMsMp7Z4hUgSA=="></script>
+  <script crossorigin="anonymous" src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.26.4/babel.min.js"
+          integrity="sha512-hX7KzoYtNHhNJsz8TAHyddcegokOwhmYiFWCDHqFkcoNVsYwCziO+NISSRlNKpfOYaqyQxm2+MTCJqSaHssJTA=="></script>
+  <style>
+    body { font-family: sans-serif; max-width: 32rem; margin: 2rem auto; }
+    .error { color: #b91c1c; }
+    .count { color: #555; }
+    li { margin-bottom: 0.4rem; }
+    li button { margin-left: 0.5rem; }
+    input { display: block; margin-bottom: 0.5rem; padding: 0.3rem; width: 100%; box-sizing: border-box; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <!-- The fake notes API from L24, so no server is needed. Do not remove this line. -->
+  <script src="mock_api.js"></script>
+
+  <!-- ===== Lab 13: you edit ONLY the code between this <script> tag and its </script>. ===== -->
+  <script type="text/babel">
+// author: your-github-username
+
+const { useState, useEffect } = React;   // the same as:  import { useState, useEffect } from "react"
+
+const API_URL = "http://localhost:3000/notes";
+
+// ---- Part A: a counter to play with (not marked) ----
+function Counter() {
+  const [count, setCount] = useState(0);   // [the value, the function that changes it]
+  return (
+    <button onClick={() => setCount(count + 1)}>
+      Clicked {count} times
+    </button>
+  );
+}
+
+// ---- Part B1 and Part C7: write the Note component here ----
+
+
+// ---- The notes app ----
+function NotesApp() {
+  const [notes, setNotes] = useState([]);   // starts EMPTY: the first draw happens before the fetch ends
+  const [title, setTitle] = useState("");
+  const [text, setText] = useState("");
+  const [error, setError] = useState("");
+
+  // Load the notes from the API after the first draw.
+  // Part C6: this runs again and again. Open the Console (F12) and watch.
+  useEffect(() => {
+    async function load() {
+      console.log("Fetching notes...");
+      try {
+        const res = await fetch(API_URL);
+        if (!res.ok) throw new Error("GET /notes failed: " + res.status);
+        const data = await res.json();
+        setNotes(data);   // new value -> React redraws the list
+      } catch (err) {
+        setError("Could not load notes: " + err.message);
+      }
+    }
+    load();
+  });
+
+  // Send a new note to the API (POST).
+  async function addNote() {
+    try {
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ title: title, text: text }),
+      });
+      if (!res.ok) throw new Error("POST /notes failed: " + res.status);
+      const created = await res.json();
+      // Part B4: put the saved note on the screen here.
+
+      setTitle("");
+      setText("");
+      setError("");
+    } catch (err) {
+      setError("Could not add note: " + err.message);
+    }
+  }
+
+  return (
+    <div>
+      <h2>My notes</h2>
+      {/* Part B3: the "Number of notes" line goes here. */}
+      <p className="error">{error}</p>
+      <ul>
+        {/* Part B2: draw each note with your Note component instead. */}
+        {notes.map((n) => (
+          <li key={n._id}>{n.title}: {n.text}</li>
+        ))}
+      </ul>
+
+      <h3>Add a note</h3>
+      <input placeholder="Title" value={title} onChange={(e) => setTitle(e.target.value)} />
+      <input placeholder="Text" value={text} onChange={(e) => setText(e.target.value)} />
+      <button onClick={addNote}>Add</button>
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <div>
+      <Counter />
+      <NotesApp />
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+  <!-- ===== End of the part you edit. ===== -->
+</body>
+</html>

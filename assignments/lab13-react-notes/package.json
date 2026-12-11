@@ -1,0 +1,13 @@
+{
+  "name": "lab13-react-notes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Packages the Lab 13 tests need to run your React code in Node. The page itself loads React from a CDN.",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "@babel/standalone": "7.26.4",
+    "jsdom": "26.1.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  }
+}

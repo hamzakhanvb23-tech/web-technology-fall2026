@@ -1,0 +1,3 @@
+# Secrets and downloaded packages never go to GitHub.
+.env
+node_modules/

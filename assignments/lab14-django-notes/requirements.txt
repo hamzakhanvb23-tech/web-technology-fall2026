@@ -1,0 +1,6 @@
+# Lab 14 — exact versions. Your Pull Request is tested with these same ones.
+# Install them inside your virtual environment: pip install -r requirements.txt
+Django==5.2.18
+asgiref==3.12.1
+sqlparse==0.6.0
+tzdata==2026.5; sys_platform == "win32"
