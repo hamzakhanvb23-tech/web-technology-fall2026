@@ -1,4 +1,4 @@
-// author: your-github-username
+// author: hamzakhanvb23-tech
 
 // Lab 10. Your first server. Follow Parts B and C of README.md.
 // Replace "your-github-username" on the first line with your own GitHub
@@ -18,17 +18,36 @@ const menu = [
   { name: "Chai", price: 50 },
   { name: "Samosa", price: 40 },
   { name: "Biryani", price: 250 },
+  { name: "Lassi", price: 90 },
 ];
+
+let visits = 0;
 
 // This function runs once for EVERY request that arrives.
 // req = the request (what the client asked for), res = the response we send back.
 const server = http.createServer((req, res) => {
   if (req.url === "/") {
     res.writeHead(200, { "Content-Type": "text/plain" });
-    res.end("Hello from the kitchen!");
+    res.end("Welcome to the Lab 10 kitchen!");
+  } else if (req.url === "/menu") {
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(JSON.stringify(menu));
+  } else if (req.url === "/visits") {
+    visits += 1;
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(JSON.stringify({ visits }));
+  } else if (req.url === "/cheap") {
+    const cheap = [];
+    for (let i = 0; i < menu.length; i++) {
+      if (menu[i].price < 100) {
+        cheap.push(menu[i]);
+      }
+    }
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(JSON.stringify(cheap));
   } else {
-    // B4: this branch has a bug. Find it.
-    res.writeHead(200, { "Content-Type": "text/plain" });
+    // B4: fixed status code from 200 to 404.
+    res.writeHead(404, { "Content-Type": "text/plain" });
     res.end("Not found");
   }
 });
