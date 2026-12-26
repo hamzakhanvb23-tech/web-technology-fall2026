@@ -1,27 +1,28 @@
 from django.shortcuts import get_object_or_404, redirect, render
-from django.views.decorators.http import require_POST
-
 from .forms import NoteForm
 from .models import Note
 
 
-def notes_page(request):
+def note_list(request):
     if request.method == "POST":
-        form = NoteForm(request.POST)  # the submitted data
-        if form.is_valid():  # title and text present and not too long?
-            form.save()  # like Note.objects.create(...)
-            return redirect("notes")
+        form = NoteForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect("note_list")
     else:
-        form = NoteForm()  # an empty form
-    notes = Note.objects.all()  # like Note.find() in Mongoose
+        form = NoteForm()
+
+    notes = Note.objects.order_by("-created", "-id")
     return render(request, "notes/notes.html", {"notes": notes, "form": form})
 
 
-@require_POST  # only POST may delete; a plain link (GET) is refused
 def delete_note(request, pk):
-    note = get_object_or_404(Note, pk=pk)  # like Note.objects.get(pk=pk), but answers 404 if missing
-    note.delete()
-    return redirect("notes")
+    note = get_object_or_404(Note, pk=pk)
+    if request.method == "POST":
+        note.delete()
+    return redirect("note_list")
 
 
-# Part C7: write the note_detail view below this line.
+def note_detail(request, pk):
+    note = get_object_or_404(Note, pk=pk)
+    return render(request, "notes/note_detail.html", {"note": note})
