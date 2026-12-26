@@ -11,10 +11,10 @@
   <ul>
     {% for n in notes %}
       <li>
-        {# Part C8: make the title a link to the note's own page. #}
-        {{ n.title }}: {{ n.text }}
-        {# Part B4: show "Done: " and the note's done value here. #}
+        <a href="/note/{{ n.pk }}/">{{ n.title }}</a>: {{ n.text }}
+        Done: {{ n.done }}
         <form method="post" action="{% url 'delete_note' n.pk %}" style="display:inline">
+          {% csrf_token %}
           <button type="submit">Delete</button>
         </form>
       </li>
